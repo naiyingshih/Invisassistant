@@ -6,6 +6,12 @@
 	objectVersion = 77;
 	objects = {
 
+/* Begin PBXBuildFile section */
+		0EB490D62FED545500B1A291 /* WidgetKit.framework in Frameworks */ = {isa = PBXBuildFile; fileRef = 0EB490D52FED545500B1A291 /* WidgetKit.framework */; };
+		0EB490D82FED545500B1A291 /* SwiftUI.framework in Frameworks */ = {isa = PBXBuildFile; fileRef = 0EB490D72FED545500B1A291 /* SwiftUI.framework */; };
+		0EB490E92FED545700B1A291 /* TimerExtension.appex in Embed Foundation Extensions */ = {isa = PBXBuildFile; fileRef = 0EB490D32FED545500B1A291 /* TimerExtension.appex */; settings = {ATTRIBUTES = (RemoveHeadersOnCopy, ); }; };
+/* End PBXBuildFile section */
+
 /* Begin PBXContainerItemProxy section */
 		0EB490B32FED510400B1A291 /* PBXContainerItemProxy */ = {
 			isa = PBXContainerItemProxy;
@@ -21,13 +27,47 @@
 			remoteGlobalIDString = 0EB490A42FED510200B1A291;
 			remoteInfo = Invisassistant;
 		};
+		0EB490E72FED545700B1A291 /* PBXContainerItemProxy */ = {
+			isa = PBXContainerItemProxy;
+			containerPortal = 0EB4909D2FED510200B1A291 /* Project object */;
+			proxyType = 1;
+			remoteGlobalIDString = 0EB490D22FED545500B1A291;
+			remoteInfo = TimerExtension;
+		};
 /* End PBXContainerItemProxy section */
+
+/* Begin PBXCopyFilesBuildPhase section */
+		0EB490EE2FED545700B1A291 /* Embed Foundation Extensions */ = {
+			isa = PBXCopyFilesBuildPhase;
+			buildActionMask = 2147483647;
+			dstPath = "";
+			dstSubfolderSpec = 13;
+			files = (
+				0EB490E92FED545700B1A291 /* TimerExtension.appex in Embed Foundation Extensions */,
+			);
+			name = "Embed Foundation Extensions";
+			runOnlyForDeploymentPostprocessing = 0;
+		};
+/* End PBXCopyFilesBuildPhase section */
 
 /* Begin PBXFileReference section */
 		0EB490A52FED510200B1A291 /* Invisassistant.app */ = {isa = PBXFileReference; explicitFileType = wrapper.application; includeInIndex = 0; path = Invisassistant.app; sourceTree = BUILT_PRODUCTS_DIR; };
 		0EB490B22FED510400B1A291 /* InvisassistantTests.xctest */ = {isa = PBXFileReference; explicitFileType = wrapper.cfbundle; includeInIndex = 0; path = InvisassistantTests.xctest; sourceTree = BUILT_PRODUCTS_DIR; };
 		0EB490BC2FED510400B1A291 /* InvisassistantUITests.xctest */ = {isa = PBXFileReference; explicitFileType = wrapper.cfbundle; includeInIndex = 0; path = InvisassistantUITests.xctest; sourceTree = BUILT_PRODUCTS_DIR; };
+		0EB490D32FED545500B1A291 /* TimerExtension.appex */ = {isa = PBXFileReference; explicitFileType = "wrapper.app-extension"; includeInIndex = 0; path = TimerExtension.appex; sourceTree = BUILT_PRODUCTS_DIR; };
+		0EB490D52FED545500B1A291 /* WidgetKit.framework */ = {isa = PBXFileReference; lastKnownFileType = wrapper.framework; name = WidgetKit.framework; path = System/Library/Frameworks/WidgetKit.framework; sourceTree = SDKROOT; };
+		0EB490D72FED545500B1A291 /* SwiftUI.framework */ = {isa = PBXFileReference; lastKnownFileType = wrapper.framework; name = SwiftUI.framework; path = System/Library/Frameworks/SwiftUI.framework; sourceTree = SDKROOT; };
 /* End PBXFileReference section */
+
+/* Begin PBXFileSystemSynchronizedBuildFileExceptionSet section */
+		0EB490EA2FED545700B1A291 /* Exceptions for "Timer" folder in "TimerExtension" target */ = {
+			isa = PBXFileSystemSynchronizedBuildFileExceptionSet;
+			membershipExceptions = (
+				Info.plist,
+			);
+			target = 0EB490D22FED545500B1A291 /* TimerExtension */;
+		};
+/* End PBXFileSystemSynchronizedBuildFileExceptionSet section */
 
 /* Begin PBXFileSystemSynchronizedRootGroup section */
 		0EB490A72FED510200B1A291 /* Invisassistant */ = {
@@ -43,6 +83,14 @@
 		0EB490BF2FED510400B1A291 /* InvisassistantUITests */ = {
 			isa = PBXFileSystemSynchronizedRootGroup;
 			path = InvisassistantUITests;
+			sourceTree = "<group>";
+		};
+		0EB490D92FED545500B1A291 /* Timer */ = {
+			isa = PBXFileSystemSynchronizedRootGroup;
+			exceptions = (
+				0EB490EA2FED545700B1A291 /* Exceptions for "Timer" folder in "TimerExtension" target */,
+			);
+			path = Timer;
 			sourceTree = "<group>";
 		};
 /* End PBXFileSystemSynchronizedRootGroup section */
@@ -69,6 +117,15 @@
 			);
 			runOnlyForDeploymentPostprocessing = 0;
 		};
+		0EB490D02FED545500B1A291 /* Frameworks */ = {
+			isa = PBXFrameworksBuildPhase;
+			buildActionMask = 2147483647;
+			files = (
+				0EB490D82FED545500B1A291 /* SwiftUI.framework in Frameworks */,
+				0EB490D62FED545500B1A291 /* WidgetKit.framework in Frameworks */,
+			);
+			runOnlyForDeploymentPostprocessing = 0;
+		};
 /* End PBXFrameworksBuildPhase section */
 
 /* Begin PBXGroup section */
@@ -78,6 +135,8 @@
 				0EB490A72FED510200B1A291 /* Invisassistant */,
 				0EB490B52FED510400B1A291 /* InvisassistantTests */,
 				0EB490BF2FED510400B1A291 /* InvisassistantUITests */,
+				0EB490D92FED545500B1A291 /* Timer */,
+				0EB490D42FED545500B1A291 /* Frameworks */,
 				0EB490A62FED510200B1A291 /* Products */,
 			);
 			sourceTree = "<group>";
@@ -88,8 +147,18 @@
 				0EB490A52FED510200B1A291 /* Invisassistant.app */,
 				0EB490B22FED510400B1A291 /* InvisassistantTests.xctest */,
 				0EB490BC2FED510400B1A291 /* InvisassistantUITests.xctest */,
+				0EB490D32FED545500B1A291 /* TimerExtension.appex */,
 			);
 			name = Products;
+			sourceTree = "<group>";
+		};
+		0EB490D42FED545500B1A291 /* Frameworks */ = {
+			isa = PBXGroup;
+			children = (
+				0EB490D52FED545500B1A291 /* WidgetKit.framework */,
+				0EB490D72FED545500B1A291 /* SwiftUI.framework */,
+			);
+			name = Frameworks;
 			sourceTree = "<group>";
 		};
 /* End PBXGroup section */
@@ -102,10 +171,12 @@
 				0EB490A12FED510200B1A291 /* Sources */,
 				0EB490A22FED510200B1A291 /* Frameworks */,
 				0EB490A32FED510200B1A291 /* Resources */,
+				0EB490EE2FED545700B1A291 /* Embed Foundation Extensions */,
 			);
 			buildRules = (
 			);
 			dependencies = (
+				0EB490E82FED545700B1A291 /* PBXTargetDependency */,
 			);
 			fileSystemSynchronizedGroups = (
 				0EB490A72FED510200B1A291 /* Invisassistant */,
@@ -163,6 +234,28 @@
 			productReference = 0EB490BC2FED510400B1A291 /* InvisassistantUITests.xctest */;
 			productType = "com.apple.product-type.bundle.ui-testing";
 		};
+		0EB490D22FED545500B1A291 /* TimerExtension */ = {
+			isa = PBXNativeTarget;
+			buildConfigurationList = 0EB490EB2FED545700B1A291 /* Build configuration list for PBXNativeTarget "TimerExtension" */;
+			buildPhases = (
+				0EB490CF2FED545500B1A291 /* Sources */,
+				0EB490D02FED545500B1A291 /* Frameworks */,
+				0EB490D12FED545500B1A291 /* Resources */,
+			);
+			buildRules = (
+			);
+			dependencies = (
+			);
+			fileSystemSynchronizedGroups = (
+				0EB490D92FED545500B1A291 /* Timer */,
+			);
+			name = TimerExtension;
+			packageProductDependencies = (
+			);
+			productName = TimerExtension;
+			productReference = 0EB490D32FED545500B1A291 /* TimerExtension.appex */;
+			productType = "com.apple.product-type.app-extension";
+		};
 /* End PBXNativeTarget section */
 
 /* Begin PBXProject section */
@@ -184,6 +277,9 @@
 						CreatedOnToolsVersion = 26.2;
 						TestTargetID = 0EB490A42FED510200B1A291;
 					};
+					0EB490D22FED545500B1A291 = {
+						CreatedOnToolsVersion = 26.2;
+					};
 				};
 			};
 			buildConfigurationList = 0EB490A02FED510200B1A291 /* Build configuration list for PBXProject "Invisassistant" */;
@@ -203,6 +299,7 @@
 				0EB490A42FED510200B1A291 /* Invisassistant */,
 				0EB490B12FED510400B1A291 /* InvisassistantTests */,
 				0EB490BB2FED510400B1A291 /* InvisassistantUITests */,
+				0EB490D22FED545500B1A291 /* TimerExtension */,
 			);
 		};
 /* End PBXProject section */
@@ -223,6 +320,13 @@
 			runOnlyForDeploymentPostprocessing = 0;
 		};
 		0EB490BA2FED510400B1A291 /* Resources */ = {
+			isa = PBXResourcesBuildPhase;
+			buildActionMask = 2147483647;
+			files = (
+			);
+			runOnlyForDeploymentPostprocessing = 0;
+		};
+		0EB490D12FED545500B1A291 /* Resources */ = {
 			isa = PBXResourcesBuildPhase;
 			buildActionMask = 2147483647;
 			files = (
@@ -253,6 +357,13 @@
 			);
 			runOnlyForDeploymentPostprocessing = 0;
 		};
+		0EB490CF2FED545500B1A291 /* Sources */ = {
+			isa = PBXSourcesBuildPhase;
+			buildActionMask = 2147483647;
+			files = (
+			);
+			runOnlyForDeploymentPostprocessing = 0;
+		};
 /* End PBXSourcesBuildPhase section */
 
 /* Begin PBXTargetDependency section */
@@ -265,6 +376,11 @@
 			isa = PBXTargetDependency;
 			target = 0EB490A42FED510200B1A291 /* Invisassistant */;
 			targetProxy = 0EB490BD2FED510400B1A291 /* PBXContainerItemProxy */;
+		};
+		0EB490E82FED545700B1A291 /* PBXTargetDependency */ = {
+			isa = PBXTargetDependency;
+			target = 0EB490D22FED545500B1A291 /* TimerExtension */;
+			targetProxy = 0EB490E72FED545700B1A291 /* PBXContainerItemProxy */;
 		};
 /* End PBXTargetDependency section */
 
@@ -575,6 +691,71 @@
 			};
 			name = Release;
 		};
+		0EB490EC2FED545700B1A291 /* Debug */ = {
+			isa = XCBuildConfiguration;
+			buildSettings = {
+				ASSETCATALOG_COMPILER_GLOBAL_ACCENT_COLOR_NAME = AccentColor;
+				ASSETCATALOG_COMPILER_WIDGET_BACKGROUND_COLOR_NAME = WidgetBackground;
+				CODE_SIGN_STYLE = Automatic;
+				CURRENT_PROJECT_VERSION = 1;
+				DEVELOPMENT_TEAM = A79VBQ2875;
+				GENERATE_INFOPLIST_FILE = YES;
+				INFOPLIST_FILE = Timer/Info.plist;
+				INFOPLIST_KEY_CFBundleDisplayName = Timer;
+				INFOPLIST_KEY_NSHumanReadableCopyright = "";
+				IPHONEOS_DEPLOYMENT_TARGET = 26.2;
+				LD_RUNPATH_SEARCH_PATHS = (
+					"$(inherited)",
+					"@executable_path/Frameworks",
+					"@executable_path/../../Frameworks",
+				);
+				MARKETING_VERSION = 1.0;
+				PRODUCT_BUNDLE_IDENTIFIER = ny.Invisassistant.Timer;
+				PRODUCT_NAME = "$(TARGET_NAME)";
+				SDKROOT = iphoneos;
+				SKIP_INSTALL = YES;
+				STRING_CATALOG_GENERATE_SYMBOLS = YES;
+				SWIFT_APPROACHABLE_CONCURRENCY = YES;
+				SWIFT_EMIT_LOC_STRINGS = YES;
+				SWIFT_UPCOMING_FEATURE_MEMBER_IMPORT_VISIBILITY = YES;
+				SWIFT_VERSION = 5.0;
+				TARGETED_DEVICE_FAMILY = "1,2";
+			};
+			name = Debug;
+		};
+		0EB490ED2FED545700B1A291 /* Release */ = {
+			isa = XCBuildConfiguration;
+			buildSettings = {
+				ASSETCATALOG_COMPILER_GLOBAL_ACCENT_COLOR_NAME = AccentColor;
+				ASSETCATALOG_COMPILER_WIDGET_BACKGROUND_COLOR_NAME = WidgetBackground;
+				CODE_SIGN_STYLE = Automatic;
+				CURRENT_PROJECT_VERSION = 1;
+				DEVELOPMENT_TEAM = A79VBQ2875;
+				GENERATE_INFOPLIST_FILE = YES;
+				INFOPLIST_FILE = Timer/Info.plist;
+				INFOPLIST_KEY_CFBundleDisplayName = Timer;
+				INFOPLIST_KEY_NSHumanReadableCopyright = "";
+				IPHONEOS_DEPLOYMENT_TARGET = 26.2;
+				LD_RUNPATH_SEARCH_PATHS = (
+					"$(inherited)",
+					"@executable_path/Frameworks",
+					"@executable_path/../../Frameworks",
+				);
+				MARKETING_VERSION = 1.0;
+				PRODUCT_BUNDLE_IDENTIFIER = ny.Invisassistant.Timer;
+				PRODUCT_NAME = "$(TARGET_NAME)";
+				SDKROOT = iphoneos;
+				SKIP_INSTALL = YES;
+				STRING_CATALOG_GENERATE_SYMBOLS = YES;
+				SWIFT_APPROACHABLE_CONCURRENCY = YES;
+				SWIFT_EMIT_LOC_STRINGS = YES;
+				SWIFT_UPCOMING_FEATURE_MEMBER_IMPORT_VISIBILITY = YES;
+				SWIFT_VERSION = 5.0;
+				TARGETED_DEVICE_FAMILY = "1,2";
+				VALIDATE_PRODUCT = YES;
+			};
+			name = Release;
+		};
 /* End XCBuildConfiguration section */
 
 /* Begin XCConfigurationList section */
@@ -610,6 +791,15 @@
 			buildConfigurations = (
 				0EB490CD2FED510400B1A291 /* Debug */,
 				0EB490CE2FED510400B1A291 /* Release */,
+			);
+			defaultConfigurationIsVisible = 0;
+			defaultConfigurationName = Release;
+		};
+		0EB490EB2FED545700B1A291 /* Build configuration list for PBXNativeTarget "TimerExtension" */ = {
+			isa = XCConfigurationList;
+			buildConfigurations = (
+				0EB490EC2FED545700B1A291 /* Debug */,
+				0EB490ED2FED545700B1A291 /* Release */,
 			);
 			defaultConfigurationIsVisible = 0;
 			defaultConfigurationName = Release;
