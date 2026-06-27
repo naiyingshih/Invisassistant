@@ -34,6 +34,9 @@ struct SettingsView: View {
                     }
                 }
             }
+            .onTapGesture {
+                hideKeyboard()
+            }
             .navigationTitle("設定")
             .navigationBarItems(
                 leading: Button("取消") {
