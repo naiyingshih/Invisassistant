@@ -59,8 +59,33 @@ class HomeViewModel: ObservableObject {
             }
         }
         
+        // Recompute which aligner is active today from date + durations
+        computeCurrentAlignerIndex()
+        
+        selectedAlignerIndex = settings.currentAlignerIndex
         loadChartData(for: selectedAlignerIndex)
     }
+    
+    /// Walk startDate + per-aligner durations to find which aligner is active today,
+    /// then persist it to settings.currentAlignerIndex.
+    private func computeCurrentAlignerIndex() {
+        guard settings.isConfigured, !aligners.isEmpty else { return }
+        let startDate = Date(timeIntervalSince1970: settings.startDate)
+        let today = Calendar.current.startOfDay(for: Date())
+        var cursor = Calendar.current.startOfDay(for: startDate)
+        let sorted = aligners.sorted(by: { $0.index < $1.index })
+        
+        for (i, aligner) in sorted.enumerated() {
+            let duration = max(1, aligner.durationDays)
+            let end = Calendar.current.date(byAdding: .day, value: duration, to: cursor)!
+            if today < end || i == sorted.count - 1 {
+                settings.currentAlignerIndex = aligner.index
+                return
+            }
+            cursor = end
+        }
+    }
+
     
     func loadChartData(for index: Int) {
         guard let modelContext = modelContext else { return }
@@ -74,6 +99,23 @@ class HomeViewModel: ObservableObject {
         } else {
             self.chartRecords = []
         }
+    }
+    
+    /// The planned duration (days) for the currently selected aligner.
+    var selectedAlignerDurationDays: Int {
+        aligners.first(where: { $0.index == selectedAlignerIndex })?.durationDays ?? 0
+    }
+    
+    /// The start date of the currently selected aligner (computed from startDate + prior durations).
+    var selectedAlignerStartDate: Date? {
+        guard settings.isConfigured else { return nil }
+        let sorted = aligners.sorted(by: { $0.index < $1.index })
+        var cursor = Calendar.current.startOfDay(for: Date(timeIntervalSince1970: settings.startDate))
+        for aligner in sorted {
+            if aligner.index == selectedAlignerIndex { return cursor }
+            cursor = Calendar.current.date(byAdding: .day, value: max(1, aligner.durationDays), to: cursor)!
+        }
+        return nil
     }
     
     private func updateDerivedState() {

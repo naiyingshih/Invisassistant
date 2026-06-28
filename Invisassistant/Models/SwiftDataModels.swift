@@ -24,3 +24,14 @@ class DailyRecord {
         self.notWornSeconds = notWornSeconds
     }
 }
+
+@Model
+class AppointmentRecord {
+    @Attribute(.unique) var dateKey: String // YYYY-MM-DD
+    var time: String // HH:mm
+    
+    init(dateKey: String, time: String) {
+        self.dateKey = dateKey
+        self.time = time
+    }
+}
