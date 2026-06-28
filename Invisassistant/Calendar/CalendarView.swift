@@ -48,7 +48,7 @@ private struct AlignerDurationSection: View {
         VStack(alignment: .leading, spacing: 12) {
             // Section header
             HStack(spacing: 6) {
-                Image(systemName: "ruler")
+                Image("icn_tooth")
                     .foregroundColor(Color.main)
                 Text("各副牙套佩戴時長")
                     .font(.headline)
@@ -56,9 +56,9 @@ private struct AlignerDurationSection: View {
             }
             .padding(.top, 4)
 
-            // Scrollable list capped at ~5 rows (≈ 5 × 72 pt)
-            let listHeight: CGFloat = vm.alignerDurations.count > 5
-                ? 5 * 72
+            // Scrollable list capped at ~3 rows (≈ 3 × 72 pt)
+            let listHeight: CGFloat = vm.alignerDurations.count > 3
+                ? 3 * 72
                 : CGFloat(max(1, vm.alignerDurations.count)) * 72
             ScrollView {
                 VStack(spacing: 10) {
@@ -115,12 +115,12 @@ private struct AlignerDurationRow: View {
     }
 
     var body: some View {
-        HStack(spacing: 12) {
+        HStack(alignment: .center, spacing: 12) {
             // Badge circle
             ZStack {
                 Circle()
                     .fill(isCurrent ? Color.main : Color.main.opacity(0.15))
-                    .frame(width: 36, height: 36)
+                    .frame(width: 30, height: 30)
                 Text("\(dur.id)")
                     .font(.system(size: 15, weight: .bold))
                     .foregroundColor(isCurrent ? .white : Color.main)
@@ -139,12 +139,13 @@ private struct AlignerDurationRow: View {
             Spacer()
 
             // Days input
-            HStack(spacing: 0) {
-                VStack(alignment: .leading, spacing: 1) {
-                    Text("天數")
-                        .font(.caption2)
-                        .foregroundColor(.secondary)
-                        .padding(.leading, 8)
+            VStack(alignment: .leading, spacing: 0) {
+                Text("天數")
+                    .font(.caption2)
+                    .foregroundColor(.secondary)
+                    .padding(.leading, 8)
+                
+                HStack(alignment: .center, spacing: 6) {
                     TextField("--", text: Binding(
                         get: { dur.days },
                         set: { vm.updateDuration(id: dur.id, text: $0) }
@@ -153,14 +154,15 @@ private struct AlignerDurationRow: View {
                     .keyboardType(.numberPad)
                     .font(.body)
                     .multilineTextAlignment(.trailing)
-                    .frame(width: 50)
+                    .frame(width: 60)
                     .padding(.leading, 8)
+                    
+                    Text("天")
+                        .font(.body)
+                        .foregroundColor(.primary)
+                        .padding(.trailing, 8)
+                        .padding(.leading, 4)
                 }
-                Text("天")
-                    .font(.body)
-                    .foregroundColor(.primary)
-                    .padding(.trailing, 8)
-                    .padding(.leading, 4)
             }
             .padding(.vertical, 6)
             .background(Color(UIColor.systemGray6))
@@ -170,7 +172,7 @@ private struct AlignerDurationRow: View {
                     .stroke(focused ? Color.main.opacity(0.6) : Color.clear, lineWidth: 1.5)
             )
         }
-        .padding(12)
+        .padding(8)
         .background(Color(UIColor.systemGray6).opacity(0.5))
         .cornerRadius(12)
         .onTapGesture { focused = false }
@@ -224,7 +226,7 @@ private struct MonthCalendar: View {
 
                 Spacer()
 
-                Text("\(vm.displayYear) 年 \(monthNames[vm.displayMonth])")
+                Text("\(String(format: "%d", vm.displayYear)) 年 \(monthNames[vm.displayMonth])")
                     .font(.system(size: 16, weight: .semibold))
 
                 Spacer()

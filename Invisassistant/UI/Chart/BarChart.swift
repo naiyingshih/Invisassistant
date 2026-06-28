@@ -1,8 +1,64 @@
 import SwiftUI
 import Charts
 
+struct ChartSlot: Identifiable {
+    let id: Int           // 1-based day index
+    let dateKey: String   // YYYY-MM-DD
+    let wornHours: Double
+    let notWornHours: Double
+    let isToday: Bool
+    let isFuture: Bool
+}
+
 struct BarChart: View {
     @EnvironmentObject var viewModel: HomeViewModel
+    
+    private func buildSlots() -> [ChartSlot] {
+        let duration = viewModel.selectedAlignerDurationDays
+        guard duration > 0 else { return [] }
+        
+        let formatter = DateFormatter()
+        formatter.dateFormat = "yyyy-MM-dd"
+        let todayStr = formatter.string(from: Date())
+        let startDate = viewModel.selectedAlignerStartDate ?? Date()
+        let secondsPassedToday = Date().timeIntervalSince(Calendar.current.startOfDay(for: Date()))
+        
+        // Build record lookup by dateKey
+        let recordMap: [String: DailyRecord] = Dictionary(
+            uniqueKeysWithValues: viewModel.chartRecords.map { ($0.dateKey, $0) }
+        )
+        
+        return (0..<duration).map { offset in
+            let date = Calendar.current.date(byAdding: .day, value: offset, to: startDate)!
+            let key = formatter.string(from: date)
+            let isToday = (key == todayStr)
+            let isFuture = (key > todayStr)
+            
+            let hasRecord = recordMap[key] != nil
+            
+            let totalHours: Double
+            if isToday {
+                totalHours = secondsPassedToday / 3600.0
+            } else if isFuture {
+                totalHours = 0.0
+            } else {
+                totalHours = hasRecord ? 24.0 : 0.0
+            }
+            
+            let notWornSeconds = recordMap[key]?.notWornSeconds ?? 0
+            let notWornHours = notWornSeconds / 3600.0
+            let wornHours = max(0, totalHours - notWornHours)
+            
+            return ChartSlot(
+                id: offset + 1,
+                dateKey: key,
+                wornHours: isFuture ? 0 : wornHours,
+                notWornHours: isFuture ? 0 : notWornHours,
+                isToday: isToday,
+                isFuture: isFuture
+            )
+        }
+    }
     
     var body: some View {
         VStack(alignment: .leading, spacing: 16) {
@@ -35,14 +91,17 @@ struct BarChart: View {
                     
                     Spacer()
                     
-                    let currentAligner = viewModel.aligners.first(where: { $0.index == viewModel.selectedAlignerIndex })
-                    Text("共 \(currentAligner?.durationDays ?? 10) 天")
+                    let dur = viewModel.selectedAlignerDurationDays
+                    Text(dur > 0 ? "共 \(dur) 天" : "--")
                         .font(.subheadline)
                         .foregroundColor(.secondary)
                 }
                 .padding([.horizontal, .top])
                 
-                if viewModel.chartRecords.isEmpty {
+                let slots = buildSlots()
+                let minWear = Double(viewModel.settings.minWearHours)
+                
+                if slots.isEmpty {
                     VStack {
                         Image(systemName: "chart.bar.xaxis")
                             .font(.largeTitle)
@@ -52,33 +111,13 @@ struct BarChart: View {
                     }
                     .frame(maxWidth: .infinity, minHeight: 200)
                 } else {
-                    let todayStr: String = {
-                        let f = DateFormatter()
-                        f.dateFormat = "yyyy-MM-dd"
-                        return f.string(from: Date())
-                    }()
-                    let secondsPassedToday = Date().timeIntervalSince(Calendar.current.startOfDay(for: Date()))
-                    let minWear = Double(viewModel.settings.minWearHours)
-                    
                     Chart {
-                        ForEach(Array(viewModel.chartRecords.enumerated()), id: \.offset) { offset, record in
-                            let isToday = (record.dateKey == todayStr)
-                            let totalHours = isToday ? (secondsPassedToday / 3600.0) : 24.0
-                            let notWornHours = record.notWornSeconds / 3600.0
-                            let wornHours = max(0, totalHours - notWornHours)
-                            let dayIndex = offset + 1
-                            
+                        ForEach(slots) { slot in
                             BarMark(
-                                x: .value("Day", "\(dayIndex)"),
-                                y: .value("Hours", wornHours)
+                                x: .value("Day", "\(slot.id)"),
+                                y: .value("Hours", slot.wornHours)
                             )
-                            .foregroundStyle(Color.main)
-                            
-                            BarMark(
-                                x: .value("Day", "\(dayIndex)"),
-                                y: .value("Hours", notWornHours)
-                            )
-                            .foregroundStyle(Color.clear) // Matches the image where only worn is filled
+                            .foregroundStyle(slot.isFuture ? Color.main.opacity(0.15) : Color.main)
                         }
                         
                         RuleMark(y: .value("Min Wear", minWear))
@@ -99,6 +138,17 @@ struct BarChart: View {
                             }
                         }
                     }
+                    .chartXAxis {
+                        AxisMarks { value in
+                            // Only show labels at the first, middle and last day to avoid crowding
+                            let total = slots.count
+                            if let label = value.as(String.self),
+                               let dayNum = Int(label),
+                               (dayNum == 1 || dayNum == total / 2 || dayNum == total) {
+                                AxisValueLabel { Text(label) }
+                            }
+                        }
+                    }
                     .frame(height: 250)
                     .padding()
                     
@@ -108,8 +158,8 @@ struct BarChart: View {
                             Text("已佩戴").font(.caption)
                         }
                         HStack(spacing: 4) {
-                            RoundedRectangle(cornerRadius: 2).fill(Color.notice).frame(width: 12, height: 12)
-                            Text("未佩戴").font(.caption)
+                            RoundedRectangle(cornerRadius: 2).fill(Color.main.opacity(0.15)).frame(width: 12, height: 12)
+                            Text("尚未到來").font(.caption)
                         }
                         HStack(spacing: 4) {
                             Rectangle().fill(Color.tag).frame(width: 12, height: 2)
