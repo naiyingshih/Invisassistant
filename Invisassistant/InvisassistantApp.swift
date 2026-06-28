@@ -6,6 +6,7 @@
 //
 
 import SwiftUI
+import SwiftData
 
 @main
 struct InvisassistantApp: App {
@@ -13,5 +14,6 @@ struct InvisassistantApp: App {
         WindowGroup {
             ContentView()
         }
+        .modelContainer(for: [AlignerInfo.self, DailyRecord.self, AppointmentRecord.self])
     }
 }
