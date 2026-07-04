@@ -30,6 +30,9 @@ struct CalendarView: View {
         .onAppear {
             vm.setup(modelContext: modelContext)
         }
+        .onTapGesture {
+            hideKeyboard()
+        }
         // Appointment dialog sheet
         .sheet(isPresented: $vm.showingAppointmentDialog) {
             AppointmentDialog(vm: vm)
@@ -175,7 +178,6 @@ private struct AlignerDurationRow: View {
         .padding(8)
         .background(Color(UIColor.systemGray6).opacity(0.5))
         .cornerRadius(12)
-        .onTapGesture { focused = false }
     }
 }
 
