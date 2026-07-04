@@ -34,6 +34,11 @@ class HomeViewModel: ObservableObject {
         updateDerivedState()
     }
     
+    func refreshData() {
+        fetchData()
+        updateDerivedState()
+    }
+    
     private func getTodayString() -> String {
         let formatter = DateFormatter()
         formatter.dateFormat = "yyyy-MM-dd"
@@ -62,7 +67,9 @@ class HomeViewModel: ObservableObject {
         // Recompute which aligner is active today from date + durations
         computeCurrentAlignerIndex()
         
-        selectedAlignerIndex = settings.currentAlignerIndex
+        if !aligners.contains(where: { $0.index == selectedAlignerIndex }) {
+            selectedAlignerIndex = settings.currentAlignerIndex
+        }
         loadChartData(for: selectedAlignerIndex)
     }
     

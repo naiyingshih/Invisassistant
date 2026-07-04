@@ -36,18 +36,26 @@ struct BarChart: View {
             
             let hasRecord = recordMap[key] != nil
             
-            let totalHours: Double
-            if isToday {
-                totalHours = secondsPassedToday / 3600.0
-            } else if isFuture {
-                totalHours = 0.0
-            } else {
-                totalHours = hasRecord ? 24.0 : 0.0
-            }
+            let wornHours: Double
+            let notWornHours: Double
             
-            let notWornSeconds = recordMap[key]?.notWornSeconds ?? 0
-            let notWornHours = notWornSeconds / 3600.0
-            let wornHours = max(0, totalHours - notWornHours)
+            if isToday && viewModel.selectedAlignerIndex == viewModel.settings.currentAlignerIndex {
+                wornHours = viewModel.todayWornTime / 3600.0
+                notWornHours = viewModel.todayNotWornTime / 3600.0
+            } else {
+                let totalHours: Double
+                if isToday {
+                    totalHours = secondsPassedToday / 3600.0
+                } else if isFuture {
+                    totalHours = 0.0
+                } else {
+                    totalHours = hasRecord ? 24.0 : 0.0
+                }
+                
+                let notWornSecs = recordMap[key]?.notWornSeconds ?? 0
+                notWornHours = notWornSecs / 3600.0
+                wornHours = max(0, totalHours - notWornHours)
+            }
             
             return ChartSlot(
                 id: offset + 1,

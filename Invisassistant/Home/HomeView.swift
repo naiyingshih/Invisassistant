@@ -33,6 +33,9 @@ struct HomeView: View {
                 SettingsView()
                     .environmentObject(viewModel)
             }
+            .onAppear {
+                viewModel.refreshData()
+            }
         }
     }
     
