@@ -134,13 +134,21 @@ class HomeViewModel: ObservableObject {
         var notWorn = todayRecord?.notWornSeconds ?? 0
         if !settings.isWearing, settings.removedAt > 0 {
             let removedDate = Date(timeIntervalSince1970: settings.removedAt)
-            let secondsSinceRemoved = Date().timeIntervalSince(removedDate)
+            let startOfDay = Calendar.current.startOfDay(for: Date())
+            let effectiveRemovedDate = max(removedDate, startOfDay)
+            let secondsSinceRemoved = Date().timeIntervalSince(effectiveRemovedDate)
             notWorn += max(0, secondsSinceRemoved)
         }
         todayNotWornTime = notWorn
         
         let secondsPassedToday = Date().timeIntervalSince(Calendar.current.startOfDay(for: Date()))
-        todayWornTime = max(0, secondsPassedToday - todayNotWornTime)
+        
+        if todayRecord == nil && !settings.isWearing && settings.removedAt == 0 {
+            todayWornTime = 0
+            todayNotWornTime = 0
+        } else {
+            todayWornTime = max(0, secondsPassedToday - todayNotWornTime)
+        }
         
         checkNotificationThreshold()
     }
@@ -173,9 +181,9 @@ class HomeViewModel: ObservableObject {
         // Commit not worn time
         if settings.removedAt > 0 {
             let removedDate = Date(timeIntervalSince1970: settings.removedAt)
-            let timeNotWorn = Date().timeIntervalSince(removedDate)
+            let now = Date()
             
-            commitTimeNotWorn(seconds: timeNotWorn)
+            commitCrossDayTimeNotWorn(from: removedDate, to: now)
         }
         
         settings.isWearing = true
@@ -190,18 +198,33 @@ class HomeViewModel: ObservableObject {
         updateDerivedState()
     }
     
-    private func commitTimeNotWorn(seconds: Double) {
+    private func commitCrossDayTimeNotWorn(from startDate: Date, to endDate: Date) {
         guard let modelContext = modelContext else { return }
-        let todayKey = getTodayString()
         let index = settings.currentAlignerIndex
         
-        let descriptor = FetchDescriptor<DailyRecord>(predicate: #Predicate { $0.dateKey == todayKey && $0.alignerIndex == index })
-        if let fetched = try? modelContext.fetch(descriptor), let record = fetched.first {
-            record.notWornSeconds += max(0, seconds)
-        } else {
-            let newRecord = DailyRecord(dateKey: todayKey, alignerIndex: index, notWornSeconds: max(0, seconds))
-            modelContext.insert(newRecord)
+        var currentStart = startDate
+        let calendar = Calendar.current
+        
+        while currentStart < endDate {
+            let startOfNextDay = calendar.startOfDay(for: calendar.date(byAdding: .day, value: 1, to: currentStart)!)
+            let currentEnd = min(endDate, startOfNextDay)
+            let seconds = currentEnd.timeIntervalSince(currentStart)
+            
+            let formatter = DateFormatter()
+            formatter.dateFormat = "yyyy-MM-dd"
+            let dateKey = formatter.string(from: currentStart)
+            
+            let descriptor = FetchDescriptor<DailyRecord>(predicate: #Predicate { $0.dateKey == dateKey && $0.alignerIndex == index })
+            if let fetched = try? modelContext.fetch(descriptor), let record = fetched.first {
+                record.notWornSeconds += max(0, seconds)
+            } else {
+                let newRecord = DailyRecord(dateKey: dateKey, alignerIndex: index, notWornSeconds: max(0, seconds))
+                modelContext.insert(newRecord)
+            }
+            
+            currentStart = currentEnd
         }
+        
         try? modelContext.save()
         loadChartData(for: selectedAlignerIndex) // refresh chart if viewing current
     }
