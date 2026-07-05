@@ -1,16 +1,16 @@
 //
-//  TimerControl.swift
-//  Timer
+//  InvisassistantWidgetControl.swift
+//  InvisassistantWidget
 //
-//  Created by NY on 2026/6/25.
+//  Created by NY on 2026/7/5.
 //
 
 import AppIntents
 import SwiftUI
 import WidgetKit
 
-struct TimerControl: ControlWidget {
-    static let kind: String = "ny.Invisassistant.Timer"
+struct InvisassistantWidgetControl: ControlWidget {
+    static let kind: String = "ny.Invisassistant.InvisassistantWidget"
 
     var body: some ControlWidgetConfiguration {
         AppIntentControlConfiguration(
@@ -30,7 +30,7 @@ struct TimerControl: ControlWidget {
     }
 }
 
-extension TimerControl {
+extension InvisassistantWidgetControl {
     struct Value {
         var isRunning: Bool
         var name: String
@@ -38,12 +38,12 @@ extension TimerControl {
 
     struct Provider: AppIntentControlValueProvider {
         func previewValue(configuration: TimerConfiguration) -> Value {
-            TimerControl.Value(isRunning: false, name: configuration.timerName)
+            InvisassistantWidgetControl.Value(isRunning: false, name: configuration.timerName)
         }
 
         func currentValue(configuration: TimerConfiguration) async throws -> Value {
             let isRunning = true // Check if the timer is running
-            return TimerControl.Value(isRunning: isRunning, name: configuration.timerName)
+            return InvisassistantWidgetControl.Value(isRunning: isRunning, name: configuration.timerName)
         }
     }
 }
