@@ -1,8 +1,8 @@
 //
 //  AppIntent.swift
-//  Timer
+//  InvisassistantWidget
 //
-//  Created by NY on 2026/6/25.
+//  Created by NY on 2026/7/5.
 //
 
 import WidgetKit

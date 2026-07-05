@@ -5,15 +5,18 @@ import SwiftUI
 class SettingsManager: ObservableObject {
     static let shared = SettingsManager()
     
-    @AppStorage("startDate") var startDate: Double = Date().timeIntervalSince1970
-    @AppStorage("totalAligners") var totalAligners: Int = 0
-    @AppStorage("minWearHours") var minWearHours: Int = 22
-    @AppStorage("isConfigured") var isConfigured: Bool = false
+    static let appGroupID = "group.com.naiyingshih.Invisassistant"
+    static let store = UserDefaults(suiteName: appGroupID)!
+    
+    @AppStorage("startDate", store: store) var startDate: Double = Date().timeIntervalSince1970
+    @AppStorage("totalAligners", store: store) var totalAligners: Int = 0
+    @AppStorage("minWearHours", store: store) var minWearHours: Int = 22
+    @AppStorage("isConfigured", store: store) var isConfigured: Bool = false
     
     // Tracking State
-    @AppStorage("isWearing") var isWearing: Bool = true
-    @AppStorage("removedAt") var removedAt: Double = 0
-    @AppStorage("currentAlignerIndex") var currentAlignerIndex: Int = 1
+    @AppStorage("isWearing", store: store) var isWearing: Bool = true
+    @AppStorage("removedAt", store: store) var removedAt: Double = 0
+    @AppStorage("currentAlignerIndex", store: store) var currentAlignerIndex: Int = 1
     
     func saveSettings(startDate: Date, totalAligners: Int, minWearHours: Int) {
         self.startDate = startDate.timeIntervalSince1970
