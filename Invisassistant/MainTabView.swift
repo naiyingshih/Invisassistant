@@ -3,6 +3,7 @@ import SwiftUI
 struct MainTabView: View {
     @StateObject private var homeViewModel = HomeViewModel()
     @Environment(\.modelContext) private var modelContext
+    @Environment(\.scenePhase) private var scenePhase
     @State private var selectedTab = 0
     
     var body: some View {
@@ -22,6 +23,11 @@ struct MainTabView: View {
         }
         .onAppear {
             homeViewModel.setup(modelContext: modelContext)
+        }
+        .onChange(of: scenePhase) { _, newPhase in
+            if newPhase == .active {
+                homeViewModel.refreshData()
+            }
         }
     }
 }
