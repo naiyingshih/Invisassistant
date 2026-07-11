@@ -60,8 +60,8 @@ struct BarChart: View {
             return ChartSlot(
                 id: offset + 1,
                 dateKey: key,
-                wornHours: isFuture ? 0 : wornHours,
-                notWornHours: isFuture ? 0 : notWornHours,
+                wornHours: wornHours,
+                notWornHours: notWornHours,
                 isToday: isToday,
                 isFuture: isFuture
             )
@@ -119,46 +119,53 @@ struct BarChart: View {
                     }
                     .frame(maxWidth: .infinity, minHeight: 200)
                 } else {
-                    Chart {
-                        ForEach(slots) { slot in
-                            BarMark(
-                                x: .value("Day", "\(slot.id)"),
-                                y: .value("Hours", slot.wornHours)
-                            )
-                            .foregroundStyle(slot.isFuture ? Color.main.opacity(0.15) : Color.main)
-                        }
-                        
-                        RuleMark(y: .value("Min Wear", minWear))
-                            .lineStyle(StrokeStyle(lineWidth: 1.5, dash: [5, 5]))
-                            .foregroundStyle(Color.notice)
-                            .annotation(position: .top, alignment: .leading) {
-                                Text("")
+                    let barWidth: CGFloat = 28
+                    GeometryReader { geo in
+                        let chartWidth = max(CGFloat(slots.count) * barWidth, geo.size.width)
+                        ScrollView(.horizontal, showsIndicators: false) {
+                            Chart {
+                                ForEach(slots) { slot in
+                                    BarMark(
+                                        x: .value("Day", "\(slot.id)"),
+                                        y: .value("Hours", slot.isFuture ? 0 : slot.wornHours)
+                                    )
+                                    .foregroundStyle(Color.main)
+                                }
+                                
+                                RuleMark(y: .value("Min Wear", minWear))
+                                    .lineStyle(StrokeStyle(lineWidth: 1.5, dash: [5, 5]))
+                                    .foregroundStyle(Color.notice)
+                                    .annotation(position: .top, alignment: .leading) {
+                                        Text("")
+                                    }
                             }
-                    }
-                    .chartYScale(domain: 0...24)
-                    .chartYAxis {
-                        AxisMarks(values: [0, 6, 12, 18, 24]) { value in
-                            AxisGridLine()
-                            AxisValueLabel {
-                                if let intValue = value.as(Int.self) {
-                                    Text("\(intValue)h")
+                            .chartYScale(domain: 0...24)
+                            .chartYAxis {
+                                AxisMarks(values: [0, 6, 12, 18, 24]) { value in
+                                    AxisGridLine()
+                                    AxisValueLabel {
+                                        if let intValue = value.as(Int.self) {
+                                            Text("\(intValue)h")
+                                        }
+                                    }
                                 }
                             }
-                        }
-                    }
-                    .chartXAxis {
-                        AxisMarks { value in
-                            // Only show labels at the first, middle and last day to avoid crowding
-                            let total = slots.count
-                            if let label = value.as(String.self),
-                               let dayNum = Int(label),
-                               (dayNum == 1 || dayNum == total / 2 || dayNum == total) {
-                                AxisValueLabel { Text(label) }
+                            .chartXAxis {
+                                AxisMarks { value in
+                                    if let label = value.as(String.self) {
+                                        AxisValueLabel {
+                                            Text(label)
+                                                .font(.system(size: 10))
+                                        }
+                                    }
+                                }
                             }
+                            .frame(width: chartWidth, height: 250)
+                            .padding(.vertical)
                         }
                     }
-                    .frame(height: 250)
-                    .padding()
+                    .frame(height: 280)
+                    .padding(.horizontal)
                     
                     HStack(spacing: 16) {
                         HStack(spacing: 4) {
@@ -166,11 +173,7 @@ struct BarChart: View {
                             Text("已佩戴").font(.caption)
                         }
                         HStack(spacing: 4) {
-                            RoundedRectangle(cornerRadius: 2).fill(Color.main.opacity(0.15)).frame(width: 12, height: 12)
-                            Text("尚未到來").font(.caption)
-                        }
-                        HStack(spacing: 4) {
-                            Rectangle().fill(Color.tag).frame(width: 12, height: 2)
+                            Rectangle().fill(Color.notice).frame(width: 12, height: 2)
                             Text("標準線 \(Int(minWear))h").font(.caption)
                         }
                         Spacer()

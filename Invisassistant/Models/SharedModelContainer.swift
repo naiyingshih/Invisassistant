@@ -11,7 +11,7 @@ class SharedModelContainer {
         let schema = Schema([
             AlignerInfo.self, DailyRecord.self, AppointmentRecord.self
         ])
-        let appGroupID = "group.com.naiyingshih.Invisassistant"
+        let appGroupID = "group.com.ny.invisassistant.app"
         
         guard let groupURL = FileManager.default.containerURL(forSecurityApplicationGroupIdentifier: appGroupID) else {
             fatalError("Cannot access App Group: \(appGroupID)")

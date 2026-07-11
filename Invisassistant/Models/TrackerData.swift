@@ -5,7 +5,7 @@ import SwiftUI
 class SettingsManager: ObservableObject {
     static let shared = SettingsManager()
     
-    static let appGroupID = "group.com.naiyingshih.Invisassistant"
+    static let appGroupID = "group.com.ny.Invisassistant.app"
     static let store = UserDefaults(suiteName: appGroupID)!
     
     @AppStorage("startDate", store: store) var startDate: Double = Date().timeIntervalSince1970
