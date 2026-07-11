@@ -30,6 +30,9 @@ struct CalendarView: View {
         .onAppear {
             vm.setup(modelContext: modelContext)
         }
+        .onTapGesture {
+            hideKeyboard()
+        }
         // Appointment dialog sheet
         .sheet(isPresented: $vm.showingAppointmentDialog) {
             AppointmentDialog(vm: vm)
@@ -175,7 +178,6 @@ private struct AlignerDurationRow: View {
         .padding(8)
         .background(Color(UIColor.systemGray6).opacity(0.5))
         .cornerRadius(12)
-        .onTapGesture { focused = false }
     }
 }
 
@@ -319,17 +321,36 @@ private struct CalendarDayCell: View {
     var body: some View {
         Button(action: onTap) {
             VStack(spacing: 2) {
-                // Day number
+                // Day number + optional appointment overlay
                 ZStack {
                     if isToday {
-                        RoundedRectangle(cornerRadius: 8)
-                            .fill(Color.main.opacity(0.15))
+                        RoundedRectangle(cornerRadius: 10)
+                            .fill(Color.main.opacity(0.12))
                     }
                     Text("\(dayNumber)")
                         .font(.system(size: 14, weight: isToday ? .bold : .regular))
                         .foregroundColor(isToday ? Color.main : .primary)
+
+                    // Appointment icon overlaid on the date
+                    if appointmentTime != nil {
+                        Image(systemName: "cross.case.fill")
+                            .font(.system(size: 24))
+                            .foregroundColor(Color.notice)
+                            .opacity(0.5)
+                    }
                 }
                 .frame(height: 26)
+
+                // Time label right below the date
+                if let time = appointmentTime {
+                    Text(time)
+                        .font(.system(size: 10, weight: .medium))
+                        .foregroundColor(Color.notice)
+                        .lineLimit(1)
+                        .minimumScaleFactor(0.6)
+                } else {
+                    Color.clear.frame(height: 14)
+                }
 
                 // Change circle
                 if let num = changeNumber {
@@ -343,22 +364,6 @@ private struct CalendarDayCell: View {
                     }
                 } else {
                     Color.clear.frame(width: 22, height: 22)
-                }
-
-                // Appointment marker
-                if let time = appointmentTime {
-                    VStack(spacing: 1) {
-                        Image(systemName: "cross.case.fill")
-                            .font(.system(size: 9))
-                            .foregroundColor(Color.main)
-                        Text(time)
-                            .font(.system(size: 7))
-                            .foregroundColor(Color.main)
-                            .lineLimit(1)
-                            .minimumScaleFactor(0.6)
-                    }
-                } else {
-                    Color.clear.frame(height: 20)
                 }
             }
             .frame(height: 70)
@@ -382,7 +387,7 @@ private struct AppointmentDialog: View {
             // Title
             HStack {
                 VStack(alignment: .leading, spacing: 4) {
-                    Text("新增回診日")
+                    Text(vm.selectedDateKey.flatMap { vm.appointments[$0] } != nil ? "修改回診日" : "新增回診日")
                         .font(.headline)
                         .fontWeight(.bold)
                     if let key = vm.selectedDateKey {
@@ -448,18 +453,44 @@ private struct AppointmentDialog: View {
             }
             .padding(.horizontal, 20)
 
-            // Confirm button
-            Button(action: { vm.confirmAppointment() }) {
-                Text("確認")
-                    .font(.headline)
-                    .foregroundColor(.white)
-                    .frame(maxWidth: .infinity)
-                    .padding(.vertical, 14)
-                    .background(Color.main)
-                    .cornerRadius(14)
+            // Buttons
+            let hasExisting = vm.selectedDateKey.flatMap { vm.appointments[$0] } != nil
+            if hasExisting {
+                HStack(spacing: 12) {
+                    Button(action: { vm.removeAppointment() }) {
+                        Text("取消回診")
+                            .font(.headline)
+                            .foregroundColor(Color.notice)
+                            .frame(maxWidth: .infinity)
+                            .padding(.vertical, 14)
+                            .background(Color.notice.opacity(0.2))
+                            .cornerRadius(14)
+                    }
+                    Button(action: { vm.confirmAppointment() }) {
+                        Text("確認")
+                            .font(.headline)
+                            .foregroundColor(.white)
+                            .frame(maxWidth: .infinity)
+                            .padding(.vertical, 14)
+                            .background(Color.main)
+                            .cornerRadius(14)
+                    }
+                }
+                .padding(.horizontal, 20)
+                .padding(.bottom, 20)
+            } else {
+                Button(action: { vm.confirmAppointment() }) {
+                    Text("確認")
+                        .font(.headline)
+                        .foregroundColor(.white)
+                        .frame(maxWidth: .infinity)
+                        .padding(.vertical, 14)
+                        .background(Color.main)
+                        .cornerRadius(14)
+                }
+                .padding(.horizontal, 20)
+                .padding(.bottom, 20)
             }
-            .padding(.horizontal, 20)
-            .padding(.bottom, 20)
         }
         .background(Color(UIColor.systemBackground))
         .cornerRadius(24)

@@ -6,8 +6,8 @@ struct SettingsView: View {
     @Environment(\.dismiss) var dismiss
     
     @State private var startDate = Date()
-    @State private var totalAligners: String = "10"
-    @State private var minWearHours: String = "20"
+    @State private var totalAligners: String = ""
+    @State private var minWearHours: String = ""
     @State private var showingAlert = false
     @State private var alertMessage = ""
     

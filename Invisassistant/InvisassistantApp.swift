@@ -14,6 +14,6 @@ struct InvisassistantApp: App {
         WindowGroup {
             MainTabView()
         }
-        .modelContainer(for: [AlignerInfo.self, DailyRecord.self, AppointmentRecord.self])
+        .modelContainer(SharedModelContainer.shared.container)
     }
 }

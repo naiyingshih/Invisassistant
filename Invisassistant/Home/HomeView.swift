@@ -33,9 +33,15 @@ struct HomeView: View {
                 SettingsView()
                     .environmentObject(viewModel)
             }
+            .onAppear {
+                viewModel.refreshData()
+            }
         }
     }
     
+    // MARK: - SubViews
+    
+    /// 未設定畫面
     private var unconfiguredStateView: some View {
         VStack(spacing: 16) {
             HStack {
@@ -48,15 +54,15 @@ struct HomeView: View {
             .cornerRadius(8)
             
             VStack(spacing: 12) {
-                Image(systemName: "mouth")
+                Image("icn_tooth")
                     .font(.largeTitle)
-                    .foregroundColor(.gray)
+                    .foregroundColor(.white)
                 Text("尚未設定療程")
                     .font(.title3)
                     .fontWeight(.bold)
                 Text("設定開始日期、牙套數量與每日最低配戴時數。")
                     .font(.subheadline)
-                    .foregroundColor(.secondary)
+                    .foregroundColor(.background)
                     .multilineTextAlignment(.center)
                 
                 Button(action: {
@@ -73,6 +79,7 @@ struct HomeView: View {
         }
     }
     
+    /// 佩戴時間
     private var dashboardView: some View {
         VStack(spacing: 24) {
             // 1. Daily Donuts
@@ -154,6 +161,7 @@ struct HomeView: View {
         }
     }
     
+    /// 時間格式
     private func formatHM(seconds: Double) -> String {
         let total = max(0, Int(seconds))
         let h = total / 3600

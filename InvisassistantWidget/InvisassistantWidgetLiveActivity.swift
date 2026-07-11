@@ -1,15 +1,15 @@
 //
-//  TimerLiveActivity.swift
-//  Timer
+//  InvisassistantWidgetLiveActivity.swift
+//  InvisassistantWidget
 //
-//  Created by NY on 2026/6/25.
+//  Created by NY on 2026/7/5.
 //
 
 import ActivityKit
 import WidgetKit
 import SwiftUI
 
-struct TimerAttributes: ActivityAttributes {
+struct InvisassistantWidgetAttributes: ActivityAttributes {
     public struct ContentState: Codable, Hashable {
         // Dynamic stateful properties about your activity go here!
         var emoji: String
@@ -19,9 +19,9 @@ struct TimerAttributes: ActivityAttributes {
     var name: String
 }
 
-struct TimerLiveActivity: Widget {
+struct InvisassistantWidgetLiveActivity: Widget {
     var body: some WidgetConfiguration {
-        ActivityConfiguration(for: TimerAttributes.self) { context in
+        ActivityConfiguration(for: InvisassistantWidgetAttributes.self) { context in
             // Lock screen/banner UI goes here
             VStack {
                 Text("Hello \(context.state.emoji)")
@@ -56,25 +56,25 @@ struct TimerLiveActivity: Widget {
     }
 }
 
-extension TimerAttributes {
-    fileprivate static var preview: TimerAttributes {
-        TimerAttributes(name: "World")
+extension InvisassistantWidgetAttributes {
+    fileprivate static var preview: InvisassistantWidgetAttributes {
+        InvisassistantWidgetAttributes(name: "World")
     }
 }
 
-extension TimerAttributes.ContentState {
-    fileprivate static var smiley: TimerAttributes.ContentState {
-        TimerAttributes.ContentState(emoji: "😀")
+extension InvisassistantWidgetAttributes.ContentState {
+    fileprivate static var smiley: InvisassistantWidgetAttributes.ContentState {
+        InvisassistantWidgetAttributes.ContentState(emoji: "😀")
      }
      
-     fileprivate static var starEyes: TimerAttributes.ContentState {
-         TimerAttributes.ContentState(emoji: "🤩")
+     fileprivate static var starEyes: InvisassistantWidgetAttributes.ContentState {
+         InvisassistantWidgetAttributes.ContentState(emoji: "🤩")
      }
 }
 
-#Preview("Notification", as: .content, using: TimerAttributes.preview) {
-   TimerLiveActivity()
+#Preview("Notification", as: .content, using: InvisassistantWidgetAttributes.preview) {
+   InvisassistantWidgetLiveActivity()
 } contentStates: {
-    TimerAttributes.ContentState.smiley
-    TimerAttributes.ContentState.starEyes
+    InvisassistantWidgetAttributes.ContentState.smiley
+    InvisassistantWidgetAttributes.ContentState.starEyes
 }

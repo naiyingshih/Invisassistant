@@ -197,6 +197,13 @@ class CalendarViewModel: ObservableObject {
         showingAppointmentDialog = false
     }
 
+    func removeAppointment() {
+        guard let key = selectedDateKey else { return }
+        appointments.removeValue(forKey: key)
+        deleteAppointment(dateKey: key)
+        showingAppointmentDialog = false
+    }
+
     // MARK: - Appointment Persistence
 
     private func fetchAppointments() {
@@ -215,6 +222,15 @@ class CalendarViewModel: ObservableObject {
             ctx.insert(AppointmentRecord(dateKey: dateKey, time: time))
         }
         try? ctx.save()
+    }
+
+    private func deleteAppointment(dateKey: String) {
+        guard let ctx = modelContext else { return }
+        let descriptor = FetchDescriptor<AppointmentRecord>(predicate: #Predicate { $0.dateKey == dateKey })
+        if let existing = (try? ctx.fetch(descriptor))?.first {
+            ctx.delete(existing)
+            try? ctx.save()
+        }
     }
 
     // MARK: - Helpers
