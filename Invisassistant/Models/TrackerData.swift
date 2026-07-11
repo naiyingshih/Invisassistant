@@ -1,27 +1,51 @@
 import Foundation
 import Combine
 import SwiftUI
+import WidgetKit
 
 class SettingsManager: ObservableObject {
     static let shared = SettingsManager()
     
-    static let appGroupID = "group.com.ny.Invisassistant.app"
+    static let appGroupID = "group.com.ny.invisassistant.app"
     static let store = UserDefaults(suiteName: appGroupID)!
     
-    @AppStorage("startDate", store: store) var startDate: Double = Date().timeIntervalSince1970
-    @AppStorage("totalAligners", store: store) var totalAligners: Int = 0
-    @AppStorage("minWearHours", store: store) var minWearHours: Int = 22
-    @AppStorage("isConfigured", store: store) var isConfigured: Bool = false
-    
+    // Read/write the shared store
+    var startDate: Double {
+        get { Self.store.object(forKey: "startDate") as? Double ?? Date().timeIntervalSince1970 }
+        set { objectWillChange.send(); Self.store.set(newValue, forKey: "startDate") }
+    }
+    var totalAligners: Int {
+        get { Self.store.integer(forKey: "totalAligners") }
+        set { objectWillChange.send(); Self.store.set(newValue, forKey: "totalAligners") }
+    }
+    var minWearHours: Int {
+        get { Self.store.object(forKey: "minWearHours") as? Int ?? 20 }
+        set { objectWillChange.send(); Self.store.set(newValue, forKey: "minWearHours") }
+    }
+    var isConfigured: Bool {
+        get { Self.store.bool(forKey: "isConfigured") }
+        set { objectWillChange.send(); Self.store.set(newValue, forKey: "isConfigured") }
+    }
+
     // Tracking State
-    @AppStorage("isWearing", store: store) var isWearing: Bool = true
-    @AppStorage("removedAt", store: store) var removedAt: Double = 0
-    @AppStorage("currentAlignerIndex", store: store) var currentAlignerIndex: Int = 1
+    var isWearing: Bool {
+        get { Self.store.object(forKey: "isWearing") as? Bool ?? true }
+        set { objectWillChange.send(); Self.store.set(newValue, forKey: "isWearing") }
+    }
+    var removedAt: Double {
+        get { Self.store.double(forKey: "removedAt") }
+        set { objectWillChange.send(); Self.store.set(newValue, forKey: "removedAt") }
+    }
+    var currentAlignerIndex: Int {
+        get { Self.store.object(forKey: "currentAlignerIndex") as? Int ?? 1 }
+        set { objectWillChange.send(); Self.store.set(newValue, forKey: "currentAlignerIndex") }
+    }
     
     func saveSettings(startDate: Date, totalAligners: Int, minWearHours: Int) {
         self.startDate = startDate.timeIntervalSince1970
         self.totalAligners = totalAligners
         self.minWearHours = minWearHours
         self.isConfigured = true
+        WidgetCenter.shared.reloadAllTimelines()
     }
 }
