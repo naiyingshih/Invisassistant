@@ -2,6 +2,7 @@ import Foundation
 import Combine
 import SwiftData
 import UserNotifications
+import WidgetKit
 
 @MainActor
 class HomeViewModel: ObservableObject {
@@ -196,13 +197,15 @@ class HomeViewModel: ObservableObject {
         settings.isWearing = true
         settings.removedAt = 0
         updateDerivedState()
+        WidgetCenter.shared.reloadAllTimelines()
     }
-    
+
     func removeAligner() {
         guard settings.isWearing else { return }
         settings.isWearing = false
         settings.removedAt = Date().timeIntervalSince1970
         updateDerivedState()
+        WidgetCenter.shared.reloadAllTimelines()
     }
     
     private func commitCrossDayTimeNotWorn(from startDate: Date, to endDate: Date) {

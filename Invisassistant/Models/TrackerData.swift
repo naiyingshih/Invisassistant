@@ -1,11 +1,12 @@
 import Foundation
 import Combine
 import SwiftUI
+import WidgetKit
 
 class SettingsManager: ObservableObject {
     static let shared = SettingsManager()
     
-    static let appGroupID = "group.com.ny.Invisassistant.app"
+    static let appGroupID = "group.com.ny.invisassistant.app"
     static let store = UserDefaults(suiteName: appGroupID)!
     
     @AppStorage("startDate", store: store) var startDate: Double = Date().timeIntervalSince1970
@@ -23,5 +24,6 @@ class SettingsManager: ObservableObject {
         self.totalAligners = totalAligners
         self.minWearHours = minWearHours
         self.isConfigured = true
+        WidgetCenter.shared.reloadAllTimelines()
     }
 }
