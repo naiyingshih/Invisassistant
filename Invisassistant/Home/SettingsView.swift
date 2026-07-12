@@ -1,5 +1,4 @@
 import SwiftUI
-import UserNotifications
 
 struct SettingsView: View {
     @EnvironmentObject var viewModel: HomeViewModel
@@ -73,12 +72,8 @@ struct SettingsView: View {
             return
         }
         
-        // Request Notification Permission
-        UNUserNotificationCenter.current().requestAuthorization(options: [.alert, .sound]) { granted, _ in
-            // Handle permission if needed
-        }
-        
         viewModel.settings.saveSettings(startDate: startDate, totalAligners: aligners, minWearHours: hours)
+        AlignerNotificationScheduler.rescheduleIfNeeded()
         dismiss()
     }
 }
