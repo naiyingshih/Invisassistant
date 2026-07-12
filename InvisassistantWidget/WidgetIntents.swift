@@ -23,6 +23,7 @@ struct WearAlignerIntent: AppIntent {
             
             store.set(true, forKey: "isWearing")
             store.set(0.0, forKey: "removedAt")
+            await AlignerNotificationScheduler.cancelQuotaWarning()
         }
         return .result()
     }
@@ -68,8 +69,10 @@ struct RemoveAlignerIntent: AppIntent {
         let store = SettingsManager.store
         let isWearing = store.object(forKey: "isWearing") as? Bool ?? true
         if isWearing {
+            let removedAt = Date()
             store.set(false, forKey: "isWearing")
-            store.set(Date().timeIntervalSince1970, forKey: "removedAt")
+            store.set(removedAt.timeIntervalSince1970, forKey: "removedAt")
+            await AlignerNotificationScheduler.scheduleQuotaWarning(removedAt: removedAt)
         }
         return .result()
     }

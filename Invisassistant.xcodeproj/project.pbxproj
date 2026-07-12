@@ -72,6 +72,7 @@
 		0EE1A3742FFA2BA900C1137F /* Exceptions for "Invisassistant" folder in "InvisassistantWidgetExtension" target */ = {
 			isa = PBXFileSystemSynchronizedBuildFileExceptionSet;
 			membershipExceptions = (
+				Helper/AlignerNotificationScheduler.swift,
 				Models/SharedModelContainer.swift,
 				Models/SwiftDataModels.swift,
 				Models/TrackerData.swift,

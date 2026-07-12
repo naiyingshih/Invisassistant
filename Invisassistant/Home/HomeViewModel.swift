@@ -1,7 +1,6 @@
 import Foundation
 import Combine
 import SwiftData
-import UserNotifications
 import WidgetKit
 
 @MainActor
@@ -19,7 +18,6 @@ class HomeViewModel: ObservableObject {
     
     private var modelContext: ModelContext?
     private var timer: AnyCancellable?
-    private var hasNotifiedToday = false
     
     init() {
         self.selectedAlignerIndex = settings.currentAlignerIndex
@@ -157,30 +155,8 @@ class HomeViewModel: ObservableObject {
         } else {
             todayWornTime = max(0, secondsPassedToday - todayNotWornTime)
         }
-        
-        checkNotificationThreshold()
     }
-    
-    private func checkNotificationThreshold() {
-        guard settings.isConfigured else { return }
-        let threshold = (24.0 - Double(settings.minWearHours) - 0.5) * 3600.0
-        
-        if todayNotWornTime >= threshold && !hasNotifiedToday {
-            hasNotifiedToday = true
-            sendNotification()
-        }
-    }
-    
-    private func sendNotification() {
-        let content = UNMutableNotificationContent()
-        content.title = "快把牙套戴回去！"
-        content.body = "今日沒戴牙套的扣打剩下半小時，請儘速戴回去！"
-        content.sound = .default
-        
-        let request = UNNotificationRequest(identifier: UUID().uuidString, content: content, trigger: nil)
-        UNUserNotificationCenter.current().add(request)
-    }
-    
+
     // MARK: - Actions
     
     func wearAligner() {
@@ -196,14 +172,17 @@ class HomeViewModel: ObservableObject {
         
         settings.isWearing = true
         settings.removedAt = 0
+        AlignerNotificationScheduler.cancelQuotaWarning()
         updateDerivedState()
         WidgetCenter.shared.reloadAllTimelines()
     }
 
     func removeAligner() {
         guard settings.isWearing else { return }
+        let removedAt = Date()
         settings.isWearing = false
-        settings.removedAt = Date().timeIntervalSince1970
+        settings.removedAt = removedAt.timeIntervalSince1970
+        AlignerNotificationScheduler.scheduleQuotaWarning(removedAt: removedAt)
         updateDerivedState()
         WidgetCenter.shared.reloadAllTimelines()
     }
